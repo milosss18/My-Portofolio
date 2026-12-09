@@ -1,0 +1,97 @@
+.button {
+  /* Supaya <button> tampil sama dengan link */
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    opacity var(--duration) var(--ease),
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease),
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+/* Hover, atau ditekan/disentuh di HP: tombol terangkat sedikit dengan bayangan lembut */
+.primary:active,
+.primary:hover,
+.secondary:active,
+.secondary:hover,
+.solid:active,
+.solid:hover {
+  box-shadow: 0 10px 22px -14px rgb(0 0 0 / 55%);
+  transform: translateY(-3px);
+}
+
+/* Ikon di dalam tombol (panah unduh) turun sedikit lalu kembali saat di-hover */
+.button svg {
+  transition: transform var(--duration) var(--ease);
+}
+
+.button:active svg,
+.button:hover svg {
+  animation: nudge 700ms var(--ease);
+}
+
+@keyframes nudge {
+  40% {
+    transform: translateY(3px);
+  }
+}
+
+/*
+ * Tombol utama dan sekunder sama-sama bergaris tanpa latar; latar biru hanya muncul saat hover.
+ * Varian `primary` dipertahankan supaya pemanggilnya tetap menandai aksi utama.
+ */
+.primary,
+.secondary {
+  border-color: var(--color-line-control);
+  color: var(--color-text);
+}
+
+/* Hover: terisi warna aksen, teksnya mengikuti agar tetap terbaca */
+.primary:active,
+.primary:hover,
+.secondary:active,
+.secondary:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Aksi utama: terisi warna aksen sejak awal, sedikit lebih gelap saat hover */
+.solid {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.solid:active,
+.solid:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 82%, var(--color-text));
+  background: color-mix(in srgb, var(--color-accent) 82%, var(--color-text));
+}
+
+.link {
+  padding-inline: var(--space-1);
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .fullWidthOnMobile {
+    width: 100%;
+  }
+}

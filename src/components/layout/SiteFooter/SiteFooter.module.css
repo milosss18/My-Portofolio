@@ -1,0 +1,231 @@
+.footer {
+  margin-top: var(--space-9);
+  color: var(--color-text-muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* Panel ajakan: sudut membulat besar, dua bercak warna lembut di kiri dan kanan */
+.panel {
+  margin-inline: var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: 32px;
+  background:
+    radial-gradient(
+      46% 60% at 22% 68%,
+      color-mix(in srgb, var(--color-skill-languages) 26%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      46% 60% at 82% 72%,
+      color-mix(in srgb, var(--color-skill-tools) 20%, transparent),
+      transparent 72%
+    ),
+    var(--color-surface);
+}
+
+.panelInner {
+  display: grid;
+  gap: var(--space-7);
+  padding-block: var(--space-7);
+}
+
+.pitch {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.title {
+  color: var(--color-text);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.body {
+  max-width: 52ch;
+  color: var(--color-text-soft);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.primary,
+.ghost,
+.round {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-line-control);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease),
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+/* Aksi utama panel: terisi warna teks (putih di tema gelap, gelap di tema terang) */
+.primary {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.round {
+  width: var(--target-min);
+  padding: 0;
+}
+
+/* Hover atau disentuh: sama dengan tombol "Hubungi saya", terisi aksen dan terangkat */
+.primary:active,
+.primary:hover,
+.ghost:active,
+.ghost:hover,
+.round:active,
+.round:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  box-shadow: 0 10px 22px -14px rgb(0 0 0 / 55%);
+  color: var(--color-on-accent);
+  transform: translateY(-3px);
+}
+
+/* Foto, nama, peran, dan jam Jakarta */
+.person {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+}
+
+/* Cincin gradasi di sekeliling foto */
+.avatar {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin-bottom: var(--space-3);
+  padding: 4px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 140deg,
+    var(--color-skill-languages),
+    var(--color-skill-tools),
+    var(--color-progress-end),
+    var(--color-skill-languages)
+  );
+  transition: transform 500ms var(--ease);
+}
+
+.avatar:hover {
+  transform: rotate(8deg) scale(1.04);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border: 3px solid var(--color-surface);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.name {
+  color: var(--color-text);
+  font-size: var(--fs-body);
+  font-weight: 500;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-badge);
+}
+
+/* Baris bawah: hak cipta di kiri, ikon kanal di kanan */
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-4);
+}
+
+.icons {
+  display: flex;
+  margin: 0 calc(-1 * var(--space-3));
+  padding: 0;
+  list-style: none;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  color: var(--color-text-soft);
+  transition:
+    color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+.icon:active,
+.icon:hover {
+  color: var(--color-accent);
+  transform: translateY(-3px);
+}
+
+/* HP: ruang di bawah supaya tombol kembali ke atas tidak menutupi ikon */
+@media (max-width: 767px) {
+  .bottom {
+    padding-bottom: calc(var(--space-4) + var(--target-min) + var(--space-4));
+  }
+}
+
+/* Tablet ke atas: ajakan di kiri, foto di kanan dan rata tengah */
+@media (min-width: 768px) {
+  .panel {
+    margin-inline: var(--space-4);
+  }
+
+  .panelInner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-8);
+    padding-block: var(--space-9);
+  }
+
+  .title {
+    font-size: 48px;
+  }
+
+  .person {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .avatar {
+    width: 132px;
+    height: 132px;
+  }
+}

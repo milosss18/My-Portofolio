@@ -1,0 +1,58 @@
+/* Satu bingkai pil berisi kode bahasa aktif */
+.toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 52px;
+  height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-line-control);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+/* Area sentuh tetap 44 px walau bingkainya lebih ramping */
+.toggle::before {
+  position: absolute;
+  inset: -4px 0;
+  content: '';
+}
+
+.toggle:active,
+.toggle:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.code {
+  display: block;
+  clip-path: inset(-2px 0);
+  animation: slideIn 280ms var(--ease);
+}
+
+/* Kode bahasa baru meluncur naik dari bawah */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(90%);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code {
+    animation: none;
+  }
+}

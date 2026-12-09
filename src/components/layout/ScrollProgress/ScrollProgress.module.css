@@ -1,0 +1,42 @@
+.track {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 3px;
+  pointer-events: none;
+}
+
+/* Gradasi dibentangkan selebar layar, lalu disingkap sesuai posisi scroll:
+   warna awal di kiri, bergeser ke warna akhir saat mendekati bawah (lihat tokens.css). */
+.bar {
+  position: relative;
+  width: calc(var(--scroll-progress, 0) * 100%);
+  height: 100%;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(90deg, var(--color-progress-start), var(--color-progress-end)) left /
+    100vw 100% no-repeat;
+}
+
+/* Titik menyala di ujung garis; tidak tampil saat halaman masih di paling atas */
+.bar::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: color-mix(
+    in srgb,
+    var(--color-progress-start),
+    var(--color-progress-end) calc(var(--scroll-progress, 0) * 100%)
+  );
+  box-shadow: 0 0 10px 3px
+    color-mix(
+      in srgb,
+      var(--color-progress-start),
+      var(--color-progress-end) calc(var(--scroll-progress, 0) * 100%)
+    );
+  opacity: clamp(0, calc(var(--scroll-progress, 0) * 40), 1);
+  transform: translateY(-50%);
+}

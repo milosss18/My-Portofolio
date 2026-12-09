@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+*.local
+.env
+.env.*
+.vercel
+cypress/screenshots
+cypress/videos
+.DS_Store

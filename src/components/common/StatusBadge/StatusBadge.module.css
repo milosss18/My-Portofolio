@@ -1,0 +1,32 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-badge);
+  font-size: var(--fs-badge);
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Latar badge = warna statusnya dengan opasitas 12% */
+.pass {
+  background: color-mix(in srgb, var(--color-pass) 12%, var(--color-badge-base));
+  color: var(--color-pass);
+}
+
+.fail {
+  background: color-mix(in srgb, var(--color-fail) 12%, var(--color-badge-base));
+  color: var(--color-fail);
+}
+
+.warn {
+  background: color-mix(in srgb, var(--color-warn) 12%, var(--color-badge-base));
+  color: var(--color-warn);
+}
+
+.neutral {
+  border-color: var(--color-line-control);
+  color: var(--color-text-soft);
+}

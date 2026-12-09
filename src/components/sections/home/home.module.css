@@ -1,0 +1,771 @@
+/* Gaya section beranda (beranda v2, Phase 3). Mobile-first; titik perubahan 768 dan 900 px. */
+
+/* ---------- Umum ---------- */
+
+.section {
+  position: relative;
+  padding-block: var(--space-8);
+}
+
+/* Garis pemisah sejajar dengan konten, bukan dengan padding kontainer */
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: var(--gutter);
+  left: var(--gutter);
+  border-top: 1px solid var(--color-line);
+}
+
+.body {
+  max-width: var(--measure);
+  color: var(--color-text-soft);
+}
+
+.caption {
+  color: var(--color-text-muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+}
+
+.bullets {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--measure);
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--color-text-soft);
+  list-style: disc;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  font-weight: 500;
+}
+
+/* Tombol yang tampil seperti link teks (membuka pop-up) */
+.textButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* Panah di ujung link teks; bergeser saat link atau kartunya di-hover */
+.linkArrow {
+  display: inline-block;
+  margin-left: var(--space-2);
+  transition: transform var(--duration) var(--ease);
+}
+
+.textButton:active .linkArrow,
+.textButton:hover .linkArrow,
+.capability:active .linkArrow,
+.capability:hover .linkArrow {
+  transform: translateX(4px);
+}
+
+/* ---------- Hero ---------- */
+
+/* Teks rata kiri; mulai 900 px kartu profil berada di kolom kanan */
+.hero {
+  display: grid;
+  gap: var(--space-7);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.heroText {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+/* Judul dua gaya versi hero: keduanya tipis, bagian kedua italic */
+.heroText h1 {
+  max-width: 17em;
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.heroText h1 em {
+  color: inherit;
+}
+
+.pitch {
+  max-width: 34em;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.profileCard {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-media);
+  object-fit: cover;
+}
+
+.profileName {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: var(--lh-subheading);
+}
+
+.profileFacts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.profileFacts > div {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.profileFacts dt {
+  color: var(--color-text-muted);
+}
+
+.profileFacts dd {
+  margin: 0;
+}
+
+/* ---------- Tentang saya ---------- */
+
+/* Judul tipis: bagian pertama regular tipis, bagian kedua italic redup */
+.lightHeading h2 {
+  font-weight: 300;
+}
+
+.about {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.aboutText {
+  max-width: var(--measure);
+  color: var(--color-text-muted);
+}
+
+.aboutText strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.aboutFacts {
+  display: grid;
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.aboutFacts > div {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.aboutFacts dt {
+  color: var(--color-text-muted);
+}
+
+.aboutFacts dd {
+  margin: 0;
+  color: var(--color-text-soft);
+}
+
+@media (min-width: 480px) {
+  .aboutFacts > div {
+    grid-template-columns: 7em minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+/* ---------- Kartu terminal ---------- */
+
+/* Judul section ringkas: label pil di atas, judul dua gaya berukuran kecil */
+.compactHeading h2 {
+  font-size: 20px;
+}
+
+@media (min-width: 768px) {
+  .compactHeading h2 {
+    font-size: 24px;
+  }
+}
+
+.capabilities {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capability {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  transition:
+    border-color var(--duration) var(--ease),
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+/* Hover kartu: terangkat sedikit, bingkai berwarna, bayangan lembut */
+.capability:active,
+.capability:hover,
+.project:active,
+.project:hover,
+.skillCard:active,
+.skillCard:hover,
+.contactCard:active,
+.contactCard:hover {
+  box-shadow: 0 14px 30px -18px rgb(0 0 0 / 45%);
+  transform: translateY(-4px);
+}
+
+.capability:active,
+.capability:hover,
+.project:active,
+.project:hover {
+  border-color: var(--color-accent);
+}
+
+.skillCard:active,
+.skillCard:hover {
+  border-color: var(--skill-color);
+}
+
+.skillCard:active .skillIcon,
+.skillCard:hover .skillIcon {
+  transform: scale(1.08) rotate(-6deg);
+}
+
+.capabilityText {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+/* Angka kunci kartu: angka besar, satuannya kecil di sampingnya */
+.metric {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--fs-badge);
+}
+
+.metric b {
+  color: var(--color-text);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.capabilityProof {
+  justify-self: start;
+}
+
+/* Area klik tombol "Lihat buktinya" dibentangkan ke seluruh kartu,
+   jadi klik di mana pun pada kartu membuka pop-up yang sama. */
+.capabilityProof::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-panel);
+  cursor: pointer;
+}
+
+.terminal {
+  align-self: start;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-media);
+  background: var(--color-bg);
+  color: var(--color-text-soft);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.terminal b {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.termPass {
+  color: var(--color-pass);
+}
+
+.termWarn {
+  color: var(--color-warn);
+}
+
+.termMuted {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Sorotan studi kasus dan ringkasan hasil uji ---------- */
+
+.split {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.split > div:first-child {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.split > div:first-child > div {
+  margin-bottom: 0;
+}
+
+/* ---------- Proyek ---------- */
+
+.projects {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  transition:
+    border-color var(--duration) var(--ease),
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.projectCover {
+  width: 100%;
+  aspect-ratio: 19 / 10;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-media);
+  object-fit: cover;
+  object-position: left top;
+}
+
+.projectRun {
+  align-self: center;
+  width: 100%;
+}
+
+.projectBody {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-2);
+}
+
+.projectTop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.projectTitle {
+  font-size: 22px;
+  line-height: var(--lh-heading);
+}
+
+.projectLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+
+/* ---------- Pengalaman ---------- */
+
+.timeline {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timelineItem {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  padding: 0 0 var(--space-7) var(--space-5);
+  border-left: 1px solid var(--color-line);
+}
+
+.timelineItem:last-child {
+  padding-bottom: 0;
+}
+
+/* Titik timeline */
+.timelineItem::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.timelineMinor::before {
+  background: var(--color-bg);
+  border-color: var(--color-text-muted);
+}
+
+.years {
+  color: var(--color-text-muted);
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.timelineBody {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.timelineBody > * {
+  max-width: var(--measure);
+}
+
+.timelineTitle {
+  font-size: var(--fs-h3);
+}
+
+/* ---------- Keahlian ---------- */
+
+.skillGroups {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* Kartu per kelompok; --skill-color dipakai ikon dan garis kiri tiap keahlian */
+.skillCard {
+  --skill-color: var(--color-accent);
+
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  transition:
+    border-color var(--duration) var(--ease),
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.skillCard[data-group='tools'] {
+  --skill-color: var(--color-skill-tools);
+}
+
+.skillCard[data-group='languages'] {
+  --skill-color: var(--color-skill-languages);
+}
+
+.skillCard[data-group='learning'] {
+  --skill-color: var(--color-warn);
+}
+
+.skillCard[data-group='soft'] {
+  --skill-color: var(--color-skill-soft);
+}
+
+.skillHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.skillIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--skill-color) 14%, transparent);
+  color: var(--skill-color);
+  transition: transform var(--duration) var(--ease);
+}
+
+.groupTitle {
+  font-size: var(--fs-body);
+}
+
+.skillCount {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--fs-badge);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-left: 4px solid var(--skill-color);
+  border-radius: 6px;
+  background: var(--color-bg);
+  color: var(--color-text-soft);
+  font-size: var(--fs-badge);
+  line-height: 1.5;
+}
+
+/* ---------- Kontak ---------- */
+
+.contacts {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contactCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    border-color var(--duration) var(--ease),
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.contactIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  color: var(--color-accent);
+  transition:
+    background-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.contactText {
+  display: grid;
+  min-width: 0;
+}
+
+.contactName {
+  font-weight: 600;
+}
+
+.contactDetail {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--fs-badge);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contactArrow {
+  flex: none;
+  margin-left: auto;
+  color: var(--color-text-muted);
+  transition:
+    color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+/* Hover: bingkai dan kotak logo menjadi biru aksen */
+.contactCard:active,
+.contactCard:hover {
+  border-color: var(--color-accent);
+}
+
+.contactCard:active .contactIcon,
+.contactCard:hover .contactIcon {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.contactCard:active .contactArrow,
+.contactCard:hover .contactArrow {
+  color: var(--color-accent);
+  transform: translate(3px, -3px);
+}
+
+/* ---------- Breakpoint ---------- */
+
+@media (min-width: 600px) {
+  .contacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .contacts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: var(--space-8) var(--space-9);
+  }
+
+  /* Tablet: hero dua kolom, kartu profil ramping di kanan */
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  /* Kolom tahun di kiri garis timeline */
+  .timelineItem {
+    margin-left: 7em;
+    padding-left: var(--space-6);
+  }
+
+  .years {
+    position: absolute;
+    top: 0;
+    left: -7em;
+    width: 6em;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-7);
+  }
+
+  .profileCard {
+    justify-self: end;
+    max-width: 360px;
+  }
+
+  .split {
+    grid-template-columns: 5fr 6fr;
+    align-items: start;
+    gap: var(--space-7);
+  }
+
+  .projectWithCover {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+  }
+
+  .skillGroups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 899px) {
+  .skillGroups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Kartu terminal di tablet dan HP lebar: terminal di kiri, judul dan deskripsi di kanan */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .capability {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: var(--space-5);
+  }
+
+  .capability .terminal {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .capabilities {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

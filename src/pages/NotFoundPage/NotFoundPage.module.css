@@ -1,0 +1,44 @@
+/* Blok "Hasil yang diharapkan / Hasil aktual" bergaya entri test case */
+.result {
+  display: grid;
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+}
+
+.row + .row {
+  border-top: 1px solid var(--color-line);
+}
+
+.row dt {
+  color: var(--color-text-muted);
+  font-size: var(--fs-caption);
+}
+
+.row dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.actual {
+  color: var(--color-fail);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

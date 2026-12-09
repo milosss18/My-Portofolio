@@ -1,0 +1,106 @@
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.figure {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--fs-badge);
+  line-height: var(--lh-caption);
+}
+
+.thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-media);
+  background: var(--color-surface);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.thumb img {
+  width: 100%;
+  aspect-ratio: 19 / 10;
+  /* Gambar tampil utuh: bagian yang jadi bukti sering ada di tepi screenshot. */
+  object-fit: contain;
+  object-position: center;
+}
+
+.dialog {
+  max-width: min(1040px, calc(100vw - 2 * var(--gutter)));
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.dialog:focus {
+  outline: none;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 70%);
+}
+
+/* Muncul: membesar sedikit sambil memudar masuk, latar belakang ikut memudar */
+.dialog[open] {
+  animation: pop 240ms var(--ease);
+}
+
+.dialog[open]::backdrop {
+  animation: fade 240ms var(--ease);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.dialog img {
+  max-height: 75vh;
+  border-radius: var(--radius-media);
+}
+
+.close {
+  display: flex;
+  justify-content: flex-end;
+  margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) var(--space-1) 0;
+}
+
+/* Tombol tutup: hanya tanda X, tanpa bingkai */
+.close button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--duration) var(--ease);
+}
+
+.close button:active,
+.close button:hover {
+  color: var(--color-accent);
+}

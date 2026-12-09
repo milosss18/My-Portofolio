@@ -1,0 +1,19 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(15, 8px);
+  gap: 3px;
+}
+
+.grid span {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.positive {
+  background: var(--color-pass);
+}
+
+.negative {
+  border: 1px solid var(--color-pass);
+}

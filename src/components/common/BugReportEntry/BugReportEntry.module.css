@@ -1,0 +1,66 @@
+/* Dipakai juga oleh TestCaseEntry: kerangka entri dokumen QA */
+.entry {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-raised);
+}
+
+.id {
+  margin-right: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+}
+
+.area {
+  margin-left: auto;
+  color: var(--color-text-muted);
+  font-size: var(--fs-badge);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: var(--lh-subheading);
+}
+
+.impact {
+  color: var(--color-text-muted);
+}
+
+.stepsLabel {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--fs-badge);
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.4em;
+  color: var(--color-text-soft);
+}
+
+.evidence {
+  display: grid;
+  gap: var(--space-2);
+}

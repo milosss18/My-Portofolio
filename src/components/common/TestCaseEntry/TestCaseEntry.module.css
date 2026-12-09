@@ -1,0 +1,46 @@
+.fields {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.fields > div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.fields dt {
+  color: var(--color-text-muted);
+}
+
+.fields dd {
+  margin: 0;
+  color: var(--color-text-soft);
+}
+
+.fields .title {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.data {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+@media (min-width: 480px) {
+  .fields > div {
+    grid-template-columns: 7em minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}

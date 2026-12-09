@@ -1,0 +1,404 @@
+/* Header satu baris yang menempel di atas, di semua lebar layar */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-height);
+  background: var(--color-bg);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+/* Bar berbentuk pil: nama di kiri, kontrol di kanan */
+.bar {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'brand controls';
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+
+.brand {
+  display: inline-flex;
+  grid-area: brand;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--target-min);
+  padding-left: var(--space-4);
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Navigasi di dalam bar hanya untuk layar lebar */
+.nav {
+  display: none;
+  grid-area: nav;
+  min-width: 0;
+}
+
+.navList {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-soft);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--duration) var(--ease);
+}
+
+/* Hover: teks menu menjadi warna aksen (biru tua di tema terang, biru muda di tema gelap) */
+.navLink:active,
+.navLink:hover {
+  color: var(--color-accent);
+}
+
+/* Penanda section atau halaman aktif (FR-03) */
+.navLinkActive {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.controls {
+  display: flex;
+  grid-area: controls;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.desktopOnly {
+  display: none;
+}
+
+/* ---------- Tombol menu: tiga garis yang berubah menjadi X ---------- */
+
+.menuButton {
+  display: inline-grid;
+  place-items: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.menuIcon {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 14px;
+}
+
+.menuIcon span {
+  position: absolute;
+  right: 0;
+  height: 1.8px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    transform 320ms var(--ease),
+    width 240ms var(--ease),
+    opacity 160ms var(--ease),
+    top 320ms var(--ease);
+}
+
+/* Tiga garis dengan panjang berbeda */
+.menuIcon span:nth-child(1) {
+  top: 0;
+  width: 100%;
+}
+
+.menuIcon span:nth-child(2) {
+  top: 6px;
+  width: 65%;
+}
+
+.menuIcon span:nth-child(3) {
+  top: 12px;
+  width: 40%;
+}
+
+/* Hover: garis pendek memanjang bergantian */
+.menuButton:active .menuIcon span:nth-child(2),
+.menuButton:hover .menuIcon span:nth-child(2) {
+  width: 100%;
+}
+
+.menuButton:active .menuIcon span:nth-child(3),
+.menuButton:hover .menuIcon span:nth-child(3) {
+  width: 100%;
+  transition-delay: 60ms;
+}
+
+/* Terbuka: garis tengah meluncur keluar, dua garis lain menyilang menjadi X */
+.menuButton[aria-expanded='true'] .menuIcon span:nth-child(1) {
+  top: 6px;
+  width: 100%;
+  transform: rotate(45deg);
+}
+
+.menuButton[aria-expanded='true'] .menuIcon span:nth-child(2) {
+  width: 100%;
+  opacity: 0;
+  transform: translateX(12px);
+}
+
+.menuButton[aria-expanded='true'] .menuIcon span:nth-child(3) {
+  top: 6px;
+  width: 100%;
+  transform: rotate(-45deg);
+}
+
+/* ---------- Menu satu layar penuh (di bawah 1024 px) ---------- */
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  padding-top: var(--header-height);
+  background:
+    radial-gradient(
+      70% 34% at 50% 22%,
+      color-mix(in srgb, var(--color-progress-end) 20%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      70% 36% at 55% 78%,
+      color-mix(in srgb, var(--color-skill-languages) 24%, transparent),
+      transparent 72%
+    ),
+    var(--color-bg);
+  overflow-y: auto;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 240ms var(--ease),
+    visibility 0s linear 240ms;
+}
+
+.header[data-menu-open='true'] .menu {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity 240ms var(--ease),
+    visibility 0s;
+}
+
+.menuInner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding-block: var(--space-6) var(--space-5);
+}
+
+.menuLabel {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+}
+
+.menuList {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-line);
+  list-style: none;
+}
+
+.menuList li {
+  border-bottom: 1px solid var(--color-line);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 320ms var(--ease),
+    transform 320ms var(--ease);
+}
+
+/* Link muncul bergantian dari atas ke bawah */
+.header[data-menu-open='true'] .menuList li {
+  opacity: 1;
+  transform: none;
+}
+
+.header[data-menu-open='true'] .menuList li:nth-child(1) {
+  transition-delay: 60ms;
+}
+
+.header[data-menu-open='true'] .menuList li:nth-child(2) {
+  transition-delay: 100ms;
+}
+
+.header[data-menu-open='true'] .menuList li:nth-child(3) {
+  transition-delay: 140ms;
+}
+
+.header[data-menu-open='true'] .menuList li:nth-child(4) {
+  transition-delay: 180ms;
+}
+
+.header[data-menu-open='true'] .menuList li:nth-child(5) {
+  transition-delay: 220ms;
+}
+
+.header[data-menu-open='true'] .menuList li:nth-child(6) {
+  transition-delay: 260ms;
+}
+
+.menuLink {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 64px;
+  padding: var(--space-2) var(--space-1);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.menuNumber {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+}
+
+.menuText {
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.15;
+  transition: transform var(--duration) var(--ease);
+}
+
+.menuArrow {
+  color: var(--color-text-muted);
+  transition:
+    transform var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.menuLink:active .menuText,
+.menuLink:hover .menuText,
+.menuLink[aria-current='true'] .menuText {
+  transform: translateX(6px);
+}
+
+.menuLink:active,
+.menuLink:hover,
+.menuLink[aria-current='true'] {
+  color: var(--color-accent);
+}
+
+.menuLink:active .menuArrow,
+.menuLink:hover .menuArrow,
+.menuLink[aria-current='true'] .menuArrow {
+  color: var(--color-accent);
+  transform: translate(3px, 3px);
+}
+
+.menuFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-6);
+}
+
+.menuCta {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease),
+    background-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+/* Sama dengan tombol "Hubungi saya" di hero: terisi warna aksen dan terangkat saat ditekan */
+.menuCta:active,
+.menuCta:hover {
+  background: var(--color-accent);
+  box-shadow: 0 10px 22px -14px rgb(0 0 0 / 55%);
+  color: var(--color-on-accent);
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menuList li,
+  .menuIcon span,
+  .menuText,
+  .menuArrow {
+    transition: none;
+  }
+}
+
+/* Layar lebar: navigasi tepat di tengah bar, tanpa tombol menu */
+@media (min-width: 1024px) {
+  .bar {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: 'brand nav controls';
+    gap: var(--space-4);
+    min-height: 56px;
+  }
+
+  .nav {
+    display: block;
+  }
+
+  .controls {
+    justify-self: end;
+    gap: var(--space-2);
+  }
+
+  .desktopOnly {
+    display: inline-grid;
+  }
+
+  .menuButton,
+  .menu {
+    display: none;
+  }
+}
+
+/* Tepat di atas 1024 px ruangnya pas-pasan: jarak antar-link dirapatkan agar tidak mepet ke toggle */
+@media (min-width: 1024px) and (max-width: 1139px) {
+  .navLink {
+    padding-inline: var(--space-2);
+  }
+}

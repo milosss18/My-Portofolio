@@ -1,0 +1,20 @@
+.button {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--space-5);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 1px solid var(--color-line-control);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.button:active,
+.button:hover {
+  border-color: var(--color-accent);
+}

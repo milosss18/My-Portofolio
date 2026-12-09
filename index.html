@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Farhan Ikmal — Junior Quality Assurance Tester</title>
+    <meta
+      name="description"
+      content="Portfolio Farhan Ikmal, Junior Quality Assurance Tester di Jakarta: studi kasus pengujian web dan CMS, bug report, test case, dan proyek automation Cypress."
+    />
+    <meta name="theme-color" content="#0E1621" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Farhan Ikmal — Junior Quality Assurance Tester" />
+    <meta
+      property="og:description"
+      content="Studi kasus pengujian web dan CMS, bug report, test case, dan proyek automation Cypress."
+    />
+    <!-- og:image, og:url, dan canonical ditambahkan setelah og-image.png (Phase 6) dan alamat Vercel (Phase 8) tersedia. -->
+    <script>
+      // Pasang tema dan bahasa sebelum React dirender agar halaman tidak berkedip (AC-17).
+      (function () {
+        var root = document.documentElement;
+        try {
+          if (localStorage.getItem('theme') === 'light') root.setAttribute('data-theme', 'light');
+          if (localStorage.getItem('lang') === 'en') root.setAttribute('lang', 'en');
+        } catch (e) {
+          // Storage diblokir (mode privat): pakai default gelap dan ID.
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

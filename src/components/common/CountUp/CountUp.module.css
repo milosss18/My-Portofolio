@@ -1,0 +1,18 @@
+.count {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Selama menghitung: angka akhir tetap ada (menjaga lebar) tetapi tak terlihat,
+   angka yang sedang berjalan ditampilkan di atasnya. */
+.count[data-counting] {
+  color: transparent;
+}
+
+.count[data-counting]::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--color-text);
+  content: attr(data-shown);
+}

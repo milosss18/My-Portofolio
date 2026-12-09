@@ -1,0 +1,89 @@
+.wrap {
+  max-width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  color: var(--color-text-soft);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  background: var(--color-raised);
+  color: var(--color-text-muted);
+  font-size: var(--fs-badge);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.table tbody th {
+  color: var(--color-text);
+  font-weight: 400;
+}
+
+.table tbody tr,
+.table tfoot tr {
+  border-top: 1px solid var(--color-line);
+}
+
+.table tfoot th,
+.table tfoot td {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.table .numeric {
+  text-align: right;
+}
+
+.table td.pass {
+  color: var(--color-pass);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+}
+
+/* HP: sel dirapatkan supaya keenam kolom terlihat; di bawah 280 px baru di-scroll */
+@media (max-width: 599px) {
+  .table {
+    min-width: 280px;
+    font-size: var(--fs-badge);
+  }
+
+  .table th,
+  .table td {
+    padding: var(--space-3) 4px;
+  }
+
+  .table th:first-child {
+    padding-left: var(--space-3);
+  }
+
+  .table th:last-child,
+  .table td:last-child {
+    padding-right: var(--space-3);
+  }
+
+  .table thead th {
+    font-size: 12px;
+    white-space: normal;
+  }
+}
